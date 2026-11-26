@@ -6,30 +6,28 @@ import router from "./routes/auth.route.js";
 dotenv.config();
 
 const port = process.env.PORT;
-
 const app = express();
-
 app.use(express.json());
-
-app.use("/", router);
+app.use("/auth", router);
 
 app.get("/", (req, res) => {
-    res.json({ message: "hello from auth" });
+  res.json({ message: "hello from auth" });
 });
 
 const start = async () => {
-    try {
-        await connectDb();
+  try {
+    await connectDb();
 
     app.listen(port, () => {
-            console.log(`auth started at ${port}`);
-        });
-    } catch (error) {
-        console.error(
-            "auth service could not start because MongoDB is unavailable"
-        );
-        process.exit(1);
-    }
+      console.log(`auth started at ${port}`);
+    });
+  } catch (error) {
+    console.error(
+      "auth service could not start because MongoDB is unavailable"
+    );
+
+    process.exit(1);
+  }
 };
 
 start();
