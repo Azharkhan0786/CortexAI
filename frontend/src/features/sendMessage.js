@@ -1,0 +1,13 @@
+import api from '../../utils/axios'
+
+async function sendMessage(payload) {
+  try {
+    const { data } = await api.post('/agent/chat', payload)
+    return data
+  } catch (error) {
+    console.log(error)
+    return null // let the caller show an error UI
+  }
+}
+
+export default sendMessage

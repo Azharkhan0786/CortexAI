@@ -28,7 +28,7 @@ app.use(
 );
 app.get("/me", protect, getCurrentUser);
 app.use("/chat", protect, proxyWithHeader(process.env.CHAT_SERVICE));
-app.get("/agent",protect, proxy(process.env.AGENT_SERVICE));
+app.use("/agent", protect, proxyWithHeader(process.env.AGENT_SERVICE));
 
 app.get("/", (req, res) => {
   res.json({ message: "hello from gateway" });
