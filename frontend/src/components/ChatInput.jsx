@@ -1,19 +1,24 @@
 import { useState } from 'react'
 import { Paperclip, Mic, Send } from 'lucide-react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import sendMessage from '../features/sendMessage'
+import { addMessage } from '../redux/messageSlice'
 
 function ChatInput() {
     const [value, setValue] = useState('')
     const { selectedConversation } = useSelector(state => state.conversation)
-
+    const dispatch = useDispatch()
     const handleSendMessage = async () => {
         const payload = {
             prompt: value.trim(),
             conversationId: selectedConversation?._id
         }
+
+        dispatch(addMessage({ role: "user", content: value.trim() }))
+        setValue('')
         const data = await sendMessage(payload)
         if (data !== null) {
+            dispatch(addMessage({ role: "assistant", content: data }))
             console.log(data)
         }
     }
